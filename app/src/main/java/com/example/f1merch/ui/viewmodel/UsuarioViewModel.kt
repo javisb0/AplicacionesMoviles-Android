@@ -2,8 +2,8 @@ package com.example.f1merch.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.f1merch.data.local.dao.UsuarioDao
 import com.example.f1merch.data.local.entity.Usuario
+import com.example.f1merch.data.repository.UsuarioRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -13,9 +13,9 @@ import javax.inject.Inject
 
 @HiltViewModel
 class UsuarioViewModel @Inject constructor(
-    private val usuarioDao: UsuarioDao
+    private val repository: UsuarioRepository
 ) : ViewModel() {
-    val usuarios: StateFlow<List<Usuario>> = usuarioDao.obtenerUsuarios()
+    val usuarios: StateFlow<List<Usuario>> = repository.obtenerUsuarios()
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
@@ -23,7 +23,7 @@ class UsuarioViewModel @Inject constructor(
         )
     fun agregarUsuario(nombre: String, email: String, password: String) {
         viewModelScope.launch {
-            usuarioDao.insertarUsuario(
+            repository.insertarUsuario(
                 Usuario(nombre = nombre, email = email, password = password)
             )
         }
@@ -31,11 +31,11 @@ class UsuarioViewModel @Inject constructor(
 
     fun registrarUsuario(nombre: String, email: String, password: String, onResult: (Boolean, String) -> Unit) {
         viewModelScope.launch {
-            val existente = usuarioDao.obtenerUsuarioPorEmail(email)
+            val existente = repository.obtenerUsuarioPorEmail(email)
             if (existente != null) {
                 onResult(false, "El correo ya está registrado")
             } else {
-                usuarioDao.insertarUsuario(Usuario(nombre = nombre, email = email, password = password))
+                repository.insertarUsuario(Usuario(nombre = nombre, email = email, password = password))
                 onResult(true, "Registro exitoso")
             }
         }
@@ -43,7 +43,7 @@ class UsuarioViewModel @Inject constructor(
 
     fun iniciarSesion(email: String, password: String, onResult: (Boolean, String) -> Unit) {
         viewModelScope.launch {
-            val usuario = usuarioDao.obtenerUsuarioPorEmail(email)
+            val usuario = repository.obtenerUsuarioPorEmail(email)
             if (usuario == null) {
                 onResult(false, "El usuario no existe")
             } else if (usuario.password != password) {
