@@ -15,6 +15,14 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.f1merch.ui.viewmodel.UsuarioViewModel
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.Image
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import com.example.f1merch.R
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import com.example.f1merch.ui.theme.F1Rojo
+
 
 @Composable
 fun PantallaLogin(
@@ -30,6 +38,7 @@ fun PantallaLogin(
     val scope = rememberCoroutineScope()
 
     Scaffold(
+        containerColor = Color.Black,
         snackbarHost = { SnackbarHost(snackbarHostState)}
     ) { innerPadding ->
         Box(
@@ -44,9 +53,18 @@ fun PantallaLogin(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
             ){
+                Image(
+                    painter = painterResource(id = R.drawable.logof1merch),
+                    contentDescription = "Logo de F1Merch",
+                    modifier = Modifier
+                        .size(150.dp)
+                        .padding(bottom = 16.dp)
+                )
                 Text(
                     text = "Iniciar Sesión",
                     fontSize = 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
                     style = MaterialTheme.typography.headlineMedium
                 )
 
@@ -56,6 +74,15 @@ fun PantallaLogin(
                     label = { Text("Correo Electronico")},
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        focusedLabelColor = Color.White,
+                        unfocusedLabelColor = Color.LightGray,
+                        focusedBorderColor = F1Rojo,
+                        unfocusedBorderColor = Color.Gray
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -71,6 +98,15 @@ fun PantallaLogin(
                             Text(if (passwordVisible) "Ocultar" else "Mostrar")
                         }
                     },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = Color.White,      // Texto al escribir
+                        focusedLabelColor = Color.White,       // Etiqueta arriba
+                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
+                        unfocusedBorderColor = Color.Gray      // Borde gris en reposo
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -90,7 +126,10 @@ fun PantallaLogin(
                     Text("Iniciar Sesión")
                 }
                 TextButton(onClick = navegarARegistro) {
-                    Text("Si aún no tienes una cuenta, registrate aquí.")
+                    Text(
+                        text = "Si aún no tienes una cuenta, registrate aquí.",
+                        color = Color.White
+                    )
                 }
 
             }

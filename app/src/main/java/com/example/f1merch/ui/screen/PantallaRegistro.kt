@@ -7,6 +7,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -15,6 +17,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.f1merch.ui.viewmodel.UsuarioViewModel
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import com.example.f1merch.R
+import com.example.f1merch.ui.theme.F1Rojo
 
 @Composable
 fun PantallaRegistro(
@@ -32,6 +39,7 @@ fun PantallaRegistro(
     val scope = rememberCoroutineScope()
 
     Scaffold(
+        containerColor = Color.Black,
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ){  innerPadding ->
         Box(
@@ -46,17 +54,35 @@ fun PantallaRegistro(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ){
+                Image(
+                    painter = painterResource(id = R.drawable.logof1merch),
+                    contentDescription = "Logo de F1Merch",
+                    modifier = Modifier
+                        .size(150.dp)
+                        .padding(bottom = 16.dp)
+                )
                 Text(
-                    text = "Crear Cuenta",
+                    text = "Crear cuenta",
                     fontSize = 28.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White,
                     style = MaterialTheme.typography.headlineMedium
                 )
 
                 OutlinedTextField(
                     value = nombre,
                     onValueChange = { nombre = it },
-                    label = { Text("Nombre Completo") },
+                    label = { Text("Nombre completo") },
                     singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,
+                        unfocusedTextColor = Color.White,
+                        focusedLabelColor = Color.White,
+                        unfocusedLabelColor = Color.LightGray,
+                        focusedBorderColor = F1Rojo,
+                        unfocusedBorderColor = Color.Gray
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -67,6 +93,15 @@ fun PantallaRegistro(
                     label = { Text("Correo Electrónico") },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = Color.White,      // Texto al escribir
+                        focusedLabelColor = Color.White,       // Etiqueta arriba
+                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
+                        unfocusedBorderColor = Color.Gray      // Borde gris en reposo
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -77,16 +112,34 @@ fun PantallaRegistro(
                     singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = Color.White,      // Texto al escribir
+                        focusedLabelColor = Color.White,       // Etiqueta arriba
+                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
+                        unfocusedBorderColor = Color.Gray      // Borde gris en reposo
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
 
                 OutlinedTextField(
                     value = confirmPassword,
                     onValueChange = { confirmPassword = it },
-                    label = { Text("Confirmar Contraseña") },
+                    label = { Text("Confirmar contraseña") },
                     singleLine = true,
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = Color.White,      // Texto al escribir
+                        focusedLabelColor = Color.White,       // Etiqueta arriba
+                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
+                        unfocusedBorderColor = Color.Gray      // Borde gris en reposo
+                    ),
                     modifier = Modifier.fillMaxWidth()
                 )
                 errorMensaje?.let {
@@ -113,7 +166,10 @@ fun PantallaRegistro(
                     Text("Registrarse")
                 }
                 TextButton(onClick = navegarALogin) {
-                    Text("¿Ya tienes cuenta? Inicia sesión")
+                    Text(
+                        text = "¿Ya tienes cuenta? Inicia sesión",
+                        color = Color.White
+                    )
                 }
             }
         }
