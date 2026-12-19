@@ -3,6 +3,7 @@ package com.example.f1merch.di
 import android.content.Context
 import androidx.room.Room
 import com.example.f1merch.data.local.AppDatabase
+import com.example.f1merch.data.local.dao.ProductoDao
 import com.example.f1merch.data.local.dao.UsuarioDao
 import dagger.Module
 import dagger.Provides
@@ -21,11 +22,17 @@ object ModuloDatabase {
             context,
             AppDatabase::class.java,
             "f1merch_database"
-        ).build()
+        ).addMigrations(AppDatabase.MIGRATION_1_2)
+            .addCallback(AppDatabase.precarga)
+            .build()
     }
     @Provides
     fun provideUsuarioDao(database: AppDatabase): UsuarioDao{
         return database.usuarioDao()
     }
 
+    @Provides
+    fun provideProductoDao(database: AppDatabase): ProductoDao {
+        return database.productoDao()
+    }
 }
