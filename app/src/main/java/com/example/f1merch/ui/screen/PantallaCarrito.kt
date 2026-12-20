@@ -37,12 +37,18 @@ fun PantallaCarrito(
     usuarioId: Int,
     volver: () -> Unit,
     irATienda: () -> Unit,
+    finalizar: () -> Unit,
+    historial: () -> Unit,
     vm: CarritoViewModel = hiltViewModel()
 ) {
     val lineas by remember(usuarioId) { vm.observar(usuarioId) }.collectAsState(initial = null)
     TemaTienda {
         Scaffold(
-            topBar = { BarraTienda("Carrito", volver) }
+            topBar = {
+                BarraTienda("Carrito", volver) {
+                    TextButton(onClick = historial) { Text("Mis pedidos") }
+                }
+            }
         ) { padding ->
             val lista = lineas
             if (lista == null) {
@@ -64,6 +70,13 @@ fun PantallaCarrito(
                     }
                 ) {
                     vm.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                    if (lista.isNotEmpty()) {
+                        Button(
+                            onClick = finalizar,
+                            enabled = !vm.ocupado && lista.all { it.cantidad <= it.producto.stock },
+                            modifier = Modifier.fillMaxWidth()
+                        ) { Text("Finalizar pedido") }
+                    }
                     OutlinedButton(onClick = irATienda, modifier = Modifier.fillMaxWidth()) {
                         Text("Seguir comprando")
                     }

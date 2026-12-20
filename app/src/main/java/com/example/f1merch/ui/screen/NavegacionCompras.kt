@@ -7,6 +7,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.composable
 import com.example.f1merch.ui.viewmodel.CarritoViewModel
 
@@ -28,13 +30,42 @@ fun accionAgregar(
 }
 
 fun NavGraphBuilder.compras(nav: NavHostController, usuarioActivo: () -> Int?) {
+    fun volver() { nav.popBackStack() }
+    fun tienda() { nav.popBackStack("home", false) }
+
     composable("carrito") {
         usuarioActivo()?.let { id ->
             PantallaCarrito(
                 usuarioId = id,
-                volver = { nav.popBackStack() },
-                irATienda = { nav.popBackStack("home", false) }
+                volver = ::volver,
+                irATienda = ::tienda,
+                finalizar = { nav.navigate("finalizar") { launchSingleTop = true } },
+                historial = { nav.navigate("pedidos") { launchSingleTop = true } }
             )
         }
+    }
+    composable("finalizar") {
+        usuarioActivo()?.let { id ->
+            PantallaFinalizarPedido(id, ::volver, verFactura = { pedidoId ->
+                nav.navigate("factura/$pedidoId") {
+                    popUpTo("carrito") { inclusive = false }
+                    launchSingleTop = true
+                }
+            })
+        }
+    }
+    composable("pedidos") {
+        usuarioActivo()?.let { id ->
+            PantallaHistorial(id, ::volver, verFactura = { pedidoId ->
+                nav.navigate("factura/$pedidoId") { launchSingleTop = true }
+            })
+        }
+    }
+    composable(
+        route = "factura/{pedidoId}",
+        arguments = listOf(navArgument("pedidoId") { type = NavType.LongType })
+    ) { entrada ->
+        val pedidoId = entrada.arguments?.getLong("pedidoId") ?: return@composable
+        usuarioActivo()?.let { id -> PantallaFactura(id, pedidoId, ::volver, ::tienda) }
     }
 }
