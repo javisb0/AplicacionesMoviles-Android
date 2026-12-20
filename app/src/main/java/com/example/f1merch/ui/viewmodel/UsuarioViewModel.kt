@@ -35,7 +35,8 @@ class UsuarioViewModel @Inject constructor(
             if (existente != null) {
                 onResult(false, "El correo ya está registrado")
             } else {
-                repository.insertarUsuario(Usuario(nombre = nombre, email = email, password = password))
+                val esAdmin = email.equals("admin@f1.com", ignoreCase = true)
+                repository.insertarUsuario(Usuario(nombre = nombre, email = email, password = password, esAdmin = esAdmin))
                 onResult(true, "Registro exitoso")
             }
         }

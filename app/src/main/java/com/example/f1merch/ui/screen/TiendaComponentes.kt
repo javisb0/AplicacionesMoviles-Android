@@ -7,7 +7,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,56 +22,34 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.f1merch.ui.theme.F1Rojo
+import com.example.f1merch.ui.theme.FondoImagen
 import com.example.f1merch.R
 import com.example.f1merch.data.local.entity.Producto
 import java.util.Locale
 
-private val RojoTienda = Color(0xFFD71920)
-private val FondoImagen = Color(0xFFF3F3F3)
-
-private val TiendaClara = lightColorScheme(
-    primary = Color(0xFF181818),
+private val EsquemaF1Merch = darkColorScheme(
+    primary = F1Rojo,
     onPrimary = Color.White,
-    secondary = RojoTienda,
+    secondary = F1Rojo,
     onSecondary = Color.White,
-    primaryContainer = Color(0xFFE9E6E3),
-    onPrimaryContainer = Color(0xFF181818),
-    background = Color(0xFFFAFAF9),
-    onBackground = Color(0xFF181818),
-    surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF181818),
-    surfaceVariant = Color(0xFFF0EFED),
-    onSurfaceVariant = Color(0xFF5A5653),
-    outline = Color(0xFFB7B3AF),
-    outlineVariant = Color(0xFFE5E2DF),
-    error = Color(0xFFB91C1C)
-)
-
-private val TiendaOscura = darkColorScheme(
-    primary = Color(0xFFF4F2EF),
-    onPrimary = Color(0xFF181818),
-    secondary = Color(0xFFFF5B61),
-    onSecondary = Color(0xFF181818),
-    primaryContainer = Color(0xFF353331),
-    onPrimaryContainer = Color(0xFFF4F2EF),
-    background = Color(0xFF191919),
-    onBackground = Color(0xFFF4F2EF),
-    surface = Color(0xFF222222),
-    onSurface = Color(0xFFF4F2EF),
-    surfaceVariant = Color(0xFF31302F),
-    onSurfaceVariant = Color(0xFFCFCCC8),
-    outline = Color(0xFF807C78),
-    outlineVariant = Color(0xFF3B3937),
-    error = Color(0xFFFF8588)
+    primaryContainer = Color(0xFF2B0000),
+    onPrimaryContainer = Color.White,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color(0xFF141414),
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF222222),
+    onSurfaceVariant = Color(0xFFCCCCCC),
+    outline = Color(0xFF444444),
+    outlineVariant = Color(0xFF2A2A2A),
+    error = Color(0xFFFF4D4D)
 )
 
 @Composable
 fun TemaTienda(content: @Composable () -> Unit) {
-    val esquema = if (MaterialTheme.colorScheme.background.luminance() < 0.4f)
-        TiendaOscura else TiendaClara
-
     MaterialTheme(
-        colorScheme = esquema,
+        colorScheme = EsquemaF1Merch,
         typography = MaterialTheme.typography,
         shapes = MaterialTheme.shapes,
         content = content
@@ -85,7 +62,7 @@ fun BarraTienda(
     volver: (() -> Unit)? = null,
     acciones: @Composable RowScope.() -> Unit = {}
 ) {
-    Surface(color = MaterialTheme.colorScheme.surface) {
+    Surface(color = MaterialTheme.colorScheme.background) {
         Column {
             Row(
                 modifier = Modifier.fillMaxWidth().statusBarsPadding()
@@ -107,10 +84,11 @@ fun BarraTienda(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(3.dp)
                     ) {
-                        Text("F1", color = MaterialTheme.colorScheme.secondary,
-                            fontSize = 25.sp, fontWeight = FontWeight.Black)
-                        Text("MERCH", fontSize = 25.sp, fontWeight = FontWeight.Black,
-                            letterSpacing = (-1).sp, maxLines = 1)
+                        Image(
+                            painter = painterResource(R.drawable.logof1merch),
+                            contentDescription = "Logo F1Merch",
+                            modifier = Modifier.height(60.dp)
+                        )
                     }
                 } else {
                     Text(
