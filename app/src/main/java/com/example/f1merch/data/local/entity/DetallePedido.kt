@@ -5,7 +5,6 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Relation
 
-// Sin clave externa a producto. La factura debe sobrevivir a cambios y bajas del catálogo.
 @Entity(
     tableName = "detalle_pedido",
     primaryKeys = ["pedidoId", "productoId"],

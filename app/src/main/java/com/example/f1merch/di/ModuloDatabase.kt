@@ -3,6 +3,7 @@ package com.example.f1merch.di
 import android.content.Context
 import androidx.room.Room
 import com.example.f1merch.data.local.AppDatabase
+import com.example.f1merch.data.local.dao.CarritoDao
 import com.example.f1merch.data.local.dao.ProductoDao
 import com.example.f1merch.data.local.dao.UsuarioDao
 import dagger.Module
@@ -34,5 +35,10 @@ object ModuloDatabase {
     @Provides
     fun provideProductoDao(database: AppDatabase): ProductoDao {
         return database.productoDao()
+    }
+
+    @Provides
+    fun provideCarritoDao(db: AppDatabase): CarritoDao {
+        return db.carritoDao()
     }
 }
