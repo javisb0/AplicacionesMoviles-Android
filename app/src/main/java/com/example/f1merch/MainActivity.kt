@@ -23,6 +23,8 @@ import com.example.f1merch.ui.screen.PantallaInicio
 import com.example.f1merch.ui.screen.PantallaBusqueda
 import com.example.f1merch.ui.screen.PantallaDetalle
 import com.example.f1merch.ui.screen.PantallaAdmin
+import com.example.f1merch.ui.screen.accionAgregar
+import com.example.f1merch.ui.screen.compras
 import com.example.f1merch.ui.theme.F1MerchTheme
 import com.example.f1merch.ui.viewmodel.UsuarioViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -48,6 +50,9 @@ fun AppNavigation() {
     val usuarios by usuarioViewModel.usuarios.collectAsState()
     val esAdmin = usuarios.any { it.email == emailActivo && it.esAdmin }
 
+    val usuarioId by rememberUpdatedState(usuarios.firstOrNull { it.email == emailActivo }?.id)
+    fun abrirCarrito() = navController.navigate("carrito") { launchSingleTop = true }
+
     NavHost(navController = navController, startDestination = "login") {
         composable("login") {
             PantallaLogin(
@@ -68,6 +73,7 @@ fun AppNavigation() {
                 navegarADetalle = { navController.navigate("detalle/$it") },
                 navegarABusqueda = { navController.navigate("busqueda") },
                 navegarAAdmin = { navController.navigate("admin") },
+                navegarACarrito = ::abrirCarrito,
                 esAdmin = esAdmin
             )
         }
@@ -84,9 +90,11 @@ fun AppNavigation() {
             val productoId = entrada.arguments?.getInt("productoId") ?: 0
             PantallaDetalle(
                 productoId = productoId,
+                agregarAlCarrito = accionAgregar(usuarioId, ::abrirCarrito),
                 volver = { navController.popBackStack() }
             )
         }
+        compras(navController) { usuarioId }
         composable("admin") {
             if (esAdmin) {
                 PantallaAdmin(volver = { navController.popBackStack() })
