@@ -22,7 +22,7 @@ object ModuloDatabase {
             context,
             AppDatabase::class.java,
             "f1merch_database"
-        ).addMigrations(AppDatabase.MIGRATION_1_2)
+        ).addMigrations(AppDatabase.MIGRATION_1_2, AppDatabase.MIGRATION_2_3)
             .addCallback(AppDatabase.precarga)
             .build()
     }

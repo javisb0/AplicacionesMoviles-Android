@@ -39,6 +39,7 @@ fun PantallaInicio(
     navegarABusqueda: () -> Unit,
     navegarAAdmin: () -> Unit,
     esAdmin: Boolean,
+    navegarACarrito: () -> Unit,
     viewModel: ProductoViewModel = hiltViewModel()
 ) {
     val productos by viewModel.productos.collectAsState()
@@ -94,6 +95,7 @@ fun PantallaInicio(
             topBar = {
                 BarraTienda {
                     if (esAdmin) TextButton(onClick = navegarAAdmin) { Text("Admin") }
+                    BotonCarrito(navegarACarrito)
                     TextButton(onClick = navegarABusqueda) {
                         IconoTienda(SeccionTienda.Buscar, MaterialTheme.colorScheme.onSurface)
                     }
