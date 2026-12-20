@@ -11,4 +11,5 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 val F1Rojo = Color(0xFFE10600)
+val FondoImagen = Color(0xFF1E1E1E)
 
