@@ -4,17 +4,30 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.f1merch.data.local.dao.CarritoDao
+import com.example.f1merch.data.local.dao.PedidoDao
 import com.example.f1merch.data.local.dao.ProductoDao
 import com.example.f1merch.data.local.dao.UsuarioDao
+import com.example.f1merch.data.local.entity.Carrito
+import com.example.f1merch.data.local.entity.DetallePedido
+import com.example.f1merch.data.local.entity.Pedido
 import com.example.f1merch.data.local.entity.Producto
 import com.example.f1merch.data.local.entity.Usuario
 
-@Database(entities = [Usuario::class, Producto::class], version = 2, exportSchema = false)
+@Database(
+    entities = [Usuario::class, Producto::class, Carrito::class, Pedido::class, DetallePedido::class],
+    version = 3,
+    exportSchema = false
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun usuarioDao(): UsuarioDao
     abstract fun productoDao(): ProductoDao
+    abstract fun carritoDao(): CarritoDao
+    abstract fun pedidoDao(): PedidoDao
 
     companion object {
+        val MIGRATION_2_3 = MigracionCompras
+
         val precarga = object : RoomDatabase.Callback() {
             override fun onCreate(db: SupportSQLiteDatabase) {
                 ProductosIniciales.insertar(db)
