@@ -39,7 +39,7 @@ fun PantallaRegistro(
     val scope = rememberCoroutineScope()
 
     Scaffold(
-        containerColor = Color.Black,
+        containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ){  innerPadding ->
         Box(
@@ -65,7 +65,7 @@ fun PantallaRegistro(
                     text = "Crear cuenta",
                     fontSize = 28.sp,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onBackground,
                     style = MaterialTheme.typography.headlineMedium
                 )
 
@@ -76,10 +76,10 @@ fun PantallaRegistro(
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,
-                        unfocusedTextColor = Color.White,
-                        focusedLabelColor = Color.White,
-                        unfocusedLabelColor = Color.LightGray,
+                        focusedTextColor = MaterialTheme.colorScheme.onBackground,
+                        unfocusedTextColor = MaterialTheme.colorScheme.onBackground,
+                        focusedLabelColor = MaterialTheme.colorScheme.onBackground,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         focusedBorderColor = F1Rojo,
                         unfocusedBorderColor = Color.Gray
                     ),
@@ -95,10 +95,10 @@ fun PantallaRegistro(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
-                        unfocusedTextColor = Color.White,      // Texto al escribir
-                        focusedLabelColor = Color.White,       // Etiqueta arriba
-                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedTextColor = MaterialTheme.colorScheme.onBackground,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = MaterialTheme.colorScheme.onBackground,      // Texto al escribir
+                        focusedLabelColor = MaterialTheme.colorScheme.onBackground,       // Etiqueta arriba
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, // Etiqueta reposo
                         focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
                         unfocusedBorderColor = Color.Gray      // Borde gris en reposo
                     ),
@@ -114,10 +114,10 @@ fun PantallaRegistro(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
-                        unfocusedTextColor = Color.White,      // Texto al escribir
-                        focusedLabelColor = Color.White,       // Etiqueta arriba
-                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedTextColor = MaterialTheme.colorScheme.onBackground,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = MaterialTheme.colorScheme.onBackground,      // Texto al escribir
+                        focusedLabelColor = MaterialTheme.colorScheme.onBackground,       // Etiqueta arriba
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, // Etiqueta reposo
                         focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
                         unfocusedBorderColor = Color.Gray      // Borde gris en reposo
                     ),
@@ -133,10 +133,10 @@ fun PantallaRegistro(
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = Color.White,        // Texto al escribir (enfocado)
-                        unfocusedTextColor = Color.White,      // Texto al escribir
-                        focusedLabelColor = Color.White,       // Etiqueta arriba
-                        unfocusedLabelColor = Color.LightGray, // Etiqueta reposo
+                        focusedTextColor = MaterialTheme.colorScheme.onBackground,        // Texto al escribir (enfocado)
+                        unfocusedTextColor = MaterialTheme.colorScheme.onBackground,      // Texto al escribir
+                        focusedLabelColor = MaterialTheme.colorScheme.onBackground,       // Etiqueta arriba
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onSurfaceVariant, // Etiqueta reposo
                         focusedBorderColor = F1Rojo,           // Borde rojo al seleccionar
                         unfocusedBorderColor = Color.Gray      // Borde gris en reposo
                     ),
@@ -168,7 +168,7 @@ fun PantallaRegistro(
                 TextButton(onClick = navegarALogin) {
                     Text(
                         text = "¿Ya tienes cuenta? Inicia sesión",
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onBackground
                     )
                 }
             }

@@ -137,6 +137,17 @@ fun IconoTienda(
                 drawLine(color, Offset(w * 0.64f, h * 0.64f), Offset(w * 0.88f, h * 0.88f),
                     strokeWidth = trazo, cap = StrokeCap.Round)
             }
+            SeccionTienda.Mapa -> {
+                val pin = Path().apply {
+                    moveTo(w * 0.5f, h * 0.92f)
+                    cubicTo(w * 0.4f, h * 0.8f, w * 0.17f, h * 0.55f, w * 0.17f, h * 0.4f)
+                    cubicTo(w * 0.17f, 0f, w * 0.83f, 0f, w * 0.83f, h * 0.4f)
+                    cubicTo(w * 0.83f, h * 0.55f, w * 0.6f, h * 0.8f, w * 0.5f, h * 0.92f)
+                    close()
+                }
+                drawPath(pin, color, style = borde)
+                drawCircle(color, w * 0.11f, Offset(w * 0.5f, h * 0.4f), style = borde)
+            }
             SeccionTienda.Favoritos -> {
                 val p = Path().apply {
                     moveTo(w * 0.50f, h * 0.88f)

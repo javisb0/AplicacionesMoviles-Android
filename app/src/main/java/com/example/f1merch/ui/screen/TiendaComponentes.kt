@@ -47,9 +47,20 @@ private val EsquemaF1Merch = darkColorScheme(
 )
 
 @Composable
-fun TemaTienda(content: @Composable () -> Unit) {
+fun TemaTienda(
+    oscuro: Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f,
+    content: @Composable () -> Unit
+) {
     MaterialTheme(
-        colorScheme = EsquemaF1Merch,
+        colorScheme = if (oscuro) EsquemaF1Merch else lightColorScheme(
+            primary = F1Rojo,
+            onPrimary = Color.White,
+            secondary = F1Rojo,
+            primaryContainer = Color(0xFFFFDAD6),
+            onPrimaryContainer = Color(0xFF410002),
+            surface = Color.White,
+            background = Color(0xFFF8F8F8)
+        ),
         typography = MaterialTheme.typography,
         shapes = MaterialTheme.shapes,
         content = content

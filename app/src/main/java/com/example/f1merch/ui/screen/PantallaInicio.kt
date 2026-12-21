@@ -39,6 +39,7 @@ fun PantallaInicio(
     navegarABusqueda: () -> Unit,
     navegarAAdmin: () -> Unit,
     esAdmin: Boolean,
+    navegarAPerfil: () -> Unit,
     navegarACarrito: () -> Unit,
     viewModel: ProductoViewModel = hiltViewModel()
 ) {
@@ -96,13 +97,15 @@ fun PantallaInicio(
                 BarraTienda {
                     if (esAdmin) TextButton(onClick = navegarAAdmin) { Text("Admin") }
                     BotonCarrito(navegarACarrito)
-                    TextButton(onClick = navegarABusqueda) {
-                        IconoTienda(SeccionTienda.Buscar, MaterialTheme.colorScheme.onSurface)
-                    }
+                    TextButton(onClick = navegarAPerfil) { Text("Perfil") }
                 }
             },
             bottomBar = { BarraNavegacionTienda(seccion, ::irA) }
         ) { padding ->
+            if (seccion == SeccionTienda.Mapa) {
+                PantallaCircuitos(Modifier.fillMaxSize().padding(padding))
+                return@Scaffold
+            }
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 145.dp),
                 state = grid,

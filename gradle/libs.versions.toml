@@ -15,7 +15,10 @@ room = "2.8.4"
 datastore = "1.1.1"
 navCompose = "2.9.7"
 
+mapsCompose = "6.4.1"
+
 [libraries]
+maps-compose = { module = "com.google.maps.android:maps-compose", version.ref = "mapsCompose" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
