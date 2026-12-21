@@ -33,6 +33,11 @@ class PedidoViewModel @Inject constructor(
         emit(emptyList())
     }
 
+    fun gastos(usuarioId: Int) = pedidos.gastoPorCategoria(usuarioId).catch {
+        error = "No se pudo cargar el gasto."
+        emit(emptyList())
+    }
+
     fun historial(usuarioId: Int) = pedidos.historial(usuarioId).catch {
         error = "No se pudo cargar el historial."
         emit(emptyList())

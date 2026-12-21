@@ -9,7 +9,8 @@ enum class SeccionTienda(val titulo: String) {
     Inicio("Inicio"),
     Catalogo("Catálogo"),
     Buscar("Buscar"),
-    Favoritos("Favoritos")
+    Favoritos("Favoritos"),
+    Mapa("Mapa")
 }
 
 private fun preferenciasTienda(context: Context): SharedPreferences =

@@ -26,6 +26,10 @@ import com.example.f1merch.ui.screen.PantallaAdmin
 import com.example.f1merch.ui.screen.accionAgregar
 import com.example.f1merch.ui.screen.compras
 import com.example.f1merch.ui.theme.F1MerchTheme
+import com.example.f1merch.ui.screen.TemaTienda
+import com.example.f1merch.ui.screen.PantallaPerfil
+import com.example.f1merch.ui.screen.PantallaGastos
+import com.example.f1merch.ui.viewmodel.PerfilViewModel
 import com.example.f1merch.ui.viewmodel.UsuarioViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -35,8 +39,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            F1MerchTheme {
-                AppNavigation()
+            val perfil: PerfilViewModel = hiltViewModel()
+            val oscuro by perfil.modoOscuro.collectAsState()
+            F1MerchTheme(darkTheme = oscuro, dynamicColor = false) {
+                TemaTienda(oscuro) { AppNavigation() }
             }
         }
     }
@@ -48,9 +54,10 @@ fun AppNavigation() {
     var emailActivo by rememberSaveable { mutableStateOf("") }
     val usuarioViewModel: UsuarioViewModel = hiltViewModel()
     val usuarios by usuarioViewModel.usuarios.collectAsState()
-    val esAdmin = usuarios.any { it.email == emailActivo && it.esAdmin }
+    val usuario by rememberUpdatedState(usuarios.firstOrNull { it.email == emailActivo })
+    val esAdmin by rememberUpdatedState(usuario?.esAdmin == true)
 
-    val usuarioId by rememberUpdatedState(usuarios.firstOrNull { it.email == emailActivo }?.id)
+    val usuarioId by rememberUpdatedState(usuario?.id)
     fun abrirCarrito() = navController.navigate("carrito") { launchSingleTop = true }
 
     NavHost(navController = navController, startDestination = "login") {
@@ -73,9 +80,29 @@ fun AppNavigation() {
                 navegarADetalle = { navController.navigate("detalle/$it") },
                 navegarABusqueda = { navController.navigate("busqueda") },
                 navegarAAdmin = { navController.navigate("admin") },
+                navegarAPerfil = { navController.navigate("perfil") },
                 navegarACarrito = ::abrirCarrito,
                 esAdmin = esAdmin
             )
+        }
+        composable("perfil") {
+            usuario?.let { actual ->
+                PantallaPerfil(
+                    usuario = actual,
+                    volver = { navController.popBackStack() },
+                    gastos = { navController.navigate("gastos") },
+                    cerrarSesion = {
+                        emailActivo = ""
+                        navController.navigate("login") {
+                            popUpTo(navController.graph.id) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+        }
+        composable("gastos") {
+            usuarioId?.let { PantallaGastos(it, volver = { navController.popBackStack() }) }
         }
         composable("busqueda") {
             PantallaBusqueda(

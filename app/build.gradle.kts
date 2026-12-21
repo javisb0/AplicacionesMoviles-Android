@@ -1,9 +1,16 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
 }
+
+val propiedades = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+val claveMaps = propiedades.getProperty("MAPS_API_KEY", "").trim()
 
 android {
     namespace = "com.example.f1merch"
@@ -15,6 +22,8 @@ android {
         applicationId = "com.example.f1merch"
         minSdk = 24
         targetSdk = 37
+        manifestPlaceholders["mapsApiKey"] = claveMaps
+        buildConfigField("boolean", "MAPS_CONFIGURADO", claveMaps.isNotBlank().toString())
         versionCode = 1
         versionName = "1.0"
 
@@ -36,6 +45,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -62,4 +72,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.nav.compose)
+    implementation(libs.datastore.prefs)
+    implementation(libs.maps.compose)
 }
