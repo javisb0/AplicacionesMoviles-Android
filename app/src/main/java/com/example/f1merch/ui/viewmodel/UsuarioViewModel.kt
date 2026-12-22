@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.f1merch.data.local.entity.Usuario
 import com.example.f1merch.data.repository.UsuarioRepository
+import com.example.f1merch.data.util.HashPassword
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +37,10 @@ class UsuarioViewModel @Inject constructor(
                 onResult(false, "El correo ya está registrado")
             } else {
                 val esAdmin = email.equals("admin@f1.com", ignoreCase = true)
-                repository.insertarUsuario(Usuario(nombre = nombre, email = email, password = password, esAdmin = esAdmin))
+
+                val passwordHasheada = HashPassword.hash(password)
+
+                repository.insertarUsuario(Usuario(nombre = nombre, email = email, password = passwordHasheada, esAdmin = esAdmin))
                 onResult(true, "Registro exitoso")
             }
         }
@@ -47,7 +51,7 @@ class UsuarioViewModel @Inject constructor(
             val usuario = repository.obtenerUsuarioPorEmail(email)
             if (usuario == null) {
                 onResult(false, "El usuario no existe")
-            } else if (usuario.password != password) {
+            } else if (!HashPassword.verificar(password, usuario.password)) {
                 onResult(false, "Contraseña incorrecta")
             } else {
                 onResult(true, "Bienvenido ${usuario.nombre}")
