@@ -14,27 +14,27 @@ private const val CONSULTA_CARRITO = """
 """
 
 @Dao
-abstract class CarritoDao {
+interface CarritoDao {
     @Query(CONSULTA_CARRITO)
-    abstract fun observar(usuarioId: Int): Flow<List<LineaCarrito>>
+    fun observar(usuarioId: Int): Flow<List<LineaCarrito>>
 
     @Query(CONSULTA_CARRITO)
-    abstract suspend fun leer(usuarioId: Int): List<LineaCarrito>
+    suspend fun leer(usuarioId: Int): List<LineaCarrito>
 
     @Query("SELECT stock FROM producto WHERE id = :productoId")
-    protected abstract suspend fun stock(productoId: Int): Int?
+    suspend fun stock(productoId: Int): Int?
 
     @Query("SELECT cantidad FROM carrito WHERE usuarioId = :usuarioId AND productoId = :productoId")
-    protected abstract suspend fun cantidad(usuarioId: Int, productoId: Int): Int?
+    suspend fun cantidad(usuarioId: Int, productoId: Int): Int?
 
     @Insert
-    protected abstract suspend fun insertar(linea: Carrito)
+    suspend fun insertar(linea: Carrito)
 
     @Query("UPDATE carrito SET cantidad = :unidades WHERE usuarioId = :usuarioId AND productoId = :productoId")
-    protected abstract suspend fun actualizar(usuarioId: Int, productoId: Int, unidades: Int)
+    suspend fun actualizar(usuarioId: Int, productoId: Int, unidades: Int)
 
     @Transaction
-    open suspend fun agregar(usuarioId: Int, productoId: Int): Boolean {
+    suspend fun agregar(usuarioId: Int, productoId: Int): Boolean {
         val disponibles = stock(productoId) ?: return false
         val unidades = cantidad(usuarioId, productoId) ?: 0
         if (unidades >= disponibles) return false
@@ -44,11 +44,11 @@ abstract class CarritoDao {
     }
 
     @Query("UPDATE carrito SET cantidad = cantidad - 1 WHERE usuarioId = :usuarioId AND productoId = :productoId AND cantidad > 1")
-    abstract suspend fun restar(usuarioId: Int, productoId: Int)
+    suspend fun restar(usuarioId: Int, productoId: Int)
 
     @Query("DELETE FROM carrito WHERE usuarioId = :usuarioId AND productoId = :productoId")
-    abstract suspend fun quitar(usuarioId: Int, productoId: Int)
+    suspend fun quitar(usuarioId: Int, productoId: Int)
 
     @Query("DELETE FROM carrito WHERE usuarioId = :usuarioId")
-    abstract suspend fun vaciar(usuarioId: Int)
+    suspend fun vaciar(usuarioId: Int)
 }
